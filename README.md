@@ -1,70 +1,127 @@
-# Getting Started with Create React App
+# React Task Management
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple **role-based task management application** built with React that demonstrates user authentication, task creation & assignment, and data persistence using **localStorage**.
 
-## Available Scripts
+This project features:
 
-In the project directory, you can run:
+- **Admin role**: Create tasks and assign them to users.
+- **User role**: View assigned tasks and mark them as completed.
+- **localStorage persistence**: No backend server required.
+- **Interactive UI**: Clean and modern form design.
+- (Future) Drag & Drop support for task assignment.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🔗 GitHub Repository
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Check out the source code here 👉  
+https://github.com/satyaswarup140/react-task-management
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Features
 
-### `npm run build`
+| Feature | Admin | User |
+|---------|:-----:|:----:|
+| Login | ✅ | ✅ |
+| Create Task | ✅ | ❌ |
+| Assign Task | ✅ | ❌ |
+| View Tasks | ✅ | ✅ (only own tasks) |
+| Complete Task | ❌ | ✅ |
+| localStorage Persistence | ✅ | ✅ |
+| Drag & Drop Task Assignment | (Planned) | ❌ |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🧪 Default Login Credentials
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+To quickly try the app, use these accounts:
 
-### `npm run eject`
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | `admin` | `admin123` |
+| User | `user1` | `user123` |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📦 Tech Stack
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- React (v18+)
+- React Context
+- localStorage API
+- JavaScript (ES6+)
+- CSS for styling
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## 🛠 Installation & Setup
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/satyaswarup140/react-task-management.git
+   cd react-task-management
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+2. Install dependencies 
+   npm install
 
-### Code Splitting
+3. Start development server 
+   npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+4. Visit the app in your browser: 
+   http://localhost:3000
+   
+📁 Project Structure 
+react-task-management/
+│
+├─ public/
+│   └─ index.html
+│
+├─ src/
+│   ├─ components/
+│   │   ├─ LoginForm.js
+│   │   ├─ TaskForm.js
+│   │   ├─ TaskList.js
+│   │   └─ UserList.js
+│   │
+│   ├─ contexts/
+│   │   └─ AuthContext.js
+│   │
+│   ├─ utils/
+│   │   └─ storage.js
+│   │
+│   ├─ App.js
+│   ├─ index.js
+│   └─ App.css
+│
+├─ .gitignore
+├─ package.json
+└─ README.md
 
-### Analyzing the Bundle Size
+💡 How It Works
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Authentication
+. Users and their roles are stored in localStorage during first load.
+. Login credentials are validated against the saved users.
+. User role is managed through React Context.
 
-### Making a Progressive Web App
+Tasks
+. Tasks are stored in localStorage.
+. Admins can create tasks and assign them to users.
+. Users see only their tasks and can mark them as completed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Persistence
+. All changes (users, tasks, completed status) persist between page reloads using localStorage.
 
-### Advanced Configuration
+🎨 UI / Styles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The app uses simple and clean CSS for layout and styling.
+Key UI details include:
+. Centered login card with gradient background
+. Task cards with status indicators
+. Button hover effects
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+⚙ Future Enhancements
+. Add drag-and-drop task assignment
+. Improve task filtering UI
+. Add user signup
+. Add real backend API 
